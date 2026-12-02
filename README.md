@@ -31,7 +31,7 @@ echo "<html><body><h1>Welcome to the Nmap Lab</h1></body></html>" > index.htm
 python3 -m http.server 8000
 ```
 
-![HTTP server running](images/01-labA-server.png)
+![HTTP server running](01-labA-server.png)
 
 The server is running on port 8000.
 
@@ -41,7 +41,7 @@ The server is running on port 8000.
 sudo nmap -p 8000 localhost
 ```
 
-![nmap -p 8000](images/02-labA-basic-scan.png)
+![nmap -p 8000](02-labA-basic-scan.png)
 
 Output: port 8000/tcp is open and the service is called http-alt. Nmap only gives this name because port 8000 is usually used for that. It does not really check what program is running.
 
@@ -53,10 +53,10 @@ Output: port 8000/tcp is open and the service is called http-alt. Nmap only give
 | `sudo nmap -v -p 8000 localhost` | Shows more detail | "Initiating SYN Stealth Scan", "Discovered open port 8000/tcp", 1 packet sent and 2 received |
 | `sudo nmap -sT -p 8000 localhost` | Full TCP connect scan | 8000/tcp open http-alt |
 
-![-sV](images/03-labA-sV.png)
-![-v](images/04-labA-v.png)
-![-sT](images/05-labA-sT.png)
-![Server log](images/06-labA-server-log.png)
+![-sV](03-labA-sV.png)
+![-v](04-labA-v.png)
+![-sT](05-labA-sT.png)
+![Server log](06-labA-server-log.png)
 
 Is there a difference in the output? Yes. All four scans say port 8000 is open, but each one gives different information.
 
@@ -74,10 +74,10 @@ sudo nmap -sV -p 21,22,80 scanme.nmap.org
 sudo nmap -O -p 21,22,80 scanme.nmap.org
 ```
 
-![1-100](images/07-labA-scanme-1-100.png)
-![1-1000](images/08-labA-scanme-1-1000.png)
-![-sV other site](images/09-labA-scanme-sV.png)
-![-O](images/10-labA-scanme-os.png)
+![1-100](07-labA-scanme-1-100.png)
+![1-1000](08-labA-scanme-1-1000.png)
+![-sV other site](09-labA-scanme-sV.png)
+![-O](10-labA-scanme-os.png)
 
 What I found:
 - First 100 ports: 22 (ssh) and 80 (http) are open. 21, 34, 52, 55 and 99 are closed. The other 93 are filtered.
@@ -101,7 +101,7 @@ sudo msfconsole
 search portscan
 ```
 
-![search portscan](images/11-labB-search.png)
+![search portscan](11-labB-search.png)
 
 The search gave 8 modules. I picked number 6, auxiliary/scanner/portscan/syn, which is the TCP SYN Port Scanner.
 
@@ -119,8 +119,8 @@ show options
 run
 ```
 
-![options](images/12-labB-options.png)
-![result localhost](images/13-labB-syn-localhost.png)
+![options](12-labB-options.png)
+![result localhost](13-labB-syn-localhost.png)
 
 The SYN scan finished but it did not find any open port. To check, I ran Nmap inside Metasploit on the same port, and Nmap said 8000/tcp is open. So the server was running. The problem is that the SYN module makes its own raw packets and listens for the reply with pcap, and this does not work well on the loopback (lo) interface.
 
@@ -134,7 +134,7 @@ set THREADS 20
 run
 ```
 
-![tcp localhost](images/14-labB-tcp-localhost.png)
+![tcp localhost](14-labB-tcp-localhost.png)
 
 This time it showed 127.0.0.1:8000 - TCP OPEN, which matches Nmap.
 
@@ -152,7 +152,7 @@ set TIMEOUT 1000
 run
 ```
 
-![result scanme](images/15-labB-syn-scanme.png)
+![result scanme](15-labB-syn-scanme.png)
 
 With the default timeout (500 ms), it only found ports 21 and 80. Port 22 was missing, probably because the reply came back too late. After I changed the timeout to 1000 ms, it found 21, 22 and 80 open.
 
@@ -182,8 +182,8 @@ I downloaded Network_Scan.nessus, packet1.pcap and packet2.pcap from VLE into my
 echo U1VDVEYyMDIze2FpX2lzX2Nvb2x9 | base64 -d
 ```
 
-![packet1 icmp](images/16-q1-packet1.png)
-![packet1 decode](images/17-q1-decode.png)
+![packet1 icmp](16-q1-packet1.png)
+![packet1 decode](17-q1-decode.png)
 
 Flag: `SUCTF2023{ai_is_cool}`
 
@@ -202,10 +202,10 @@ Someone hid data inside a ping packet. This is called ICMP tunnelling. A lot of 
 python3 -c "print(''.join(chr(c) for c in [69,88,77,65,67,72,73,78,65,65,86,65]))"
 ```
 
-![ftp](images/18-q2-ftp.png)
-![follow stream](images/19-q2-stream.png)
-![doc text](images/20-q2-doc-text.png)
-![decode](images/21-q2-decode.png)
+![ftp](18-q2-ftp.png)
+![follow stream](19-q2-stream.png)
+![doc text](20-q2-doc-text.png)
+![decode](21-q2-decode.png)
 
 Flag: `EXMACHINAAVA`
 
@@ -261,8 +261,8 @@ grep -m1 -A 12 'pluginName="Apache Tomcat AJP Connector Request Injection (Ghost
 searchsploit ghostcat
 ```
 
-![nessus ghostcat](images/22-q5-ghostcat.png)
-![searchsploit](images/23-q5-searchsploit.png)
+![nessus ghostcat](22-q5-ghostcat.png)
+![searchsploit](23-q5-searchsploit.png)
 
 | Question | Answer |
 |---|---|
